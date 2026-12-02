@@ -1,6 +1,9 @@
 ## Output of the CI test deck (the example PDFs are committed on purpose)
 test_options.pdf
 
+## Release archive built by .github/scripts/prepare-release.sh
+beamer-fontys.zip
+
 ## Core latex/pdflatex auxiliary files:
 *.aux
 *.lof

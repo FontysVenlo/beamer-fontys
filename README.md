@@ -39,8 +39,8 @@ Install the theme:
   git clone https://github.com/FontysVenlo/beamer-fontys.git <default path>/beamer-fontys
   ```
 - Manually:
-  1. Create a new folder in the default directory
-  2. Copy all the `.sty` files and the `logo_*` images from this repository into the newly created folder
+  1. Download [`beamer-fontys.zip`](https://github.com/FontysVenlo/beamer-fontys/releases/latest/download/beamer-fontys.zip) from the [latest release](https://github.com/FontysVenlo/beamer-fontys/releases/latest)
+  2. Unzip it in the default path; it contains a `beamer-fontys` folder with the theme
 
 Check that LaTeX finds the theme; this should print the path of the installed file:
 ```sh
@@ -50,11 +50,14 @@ kpsewhich beamerthemeFontys.sty
 ### Updating
 
 If you installed with Git, run `git pull` in the `beamer-fontys` folder.
+If you installed manually, download the zip of the [latest release](https://github.com/FontysVenlo/beamer-fontys/releases/latest) again and replace the `beamer-fontys` folder.
 
 Every build log shows which version of the theme was used, for example:
 ```
-Package: beamerthemeFontys 2026/12/02 v1.1 Fontys beamer theme
+Package: beamerthemeFontys 2026/12/03 v1.0.0 Fontys beamer theme
 ```
+
+The changes in each version are listed on the [releases page](https://github.com/FontysVenlo/beamer-fontys/releases).
 
 ## Usage
 
@@ -130,3 +133,16 @@ The following colours are available by default and can be used by their name:
 | f-secondary-orange | ![fontys](images/f-secondary-orange.png) |
 | f-secondary-yellow | ![fontys](images/f-secondary-yellow.png)| 
 | f-grey | ![fontys](images/f-grey.png) |
+
+## Contributing and releases
+
+The theme uses [semantic versioning](https://semver.org) and is released automatically:
+
+- Pull requests are squash-merged, so the PR title becomes the commit message on `main`.
+  The title must follow [Conventional Commits](https://www.conventionalcommits.org); a check on every PR enforces this.
+- Merging to `main` decides the next version from that title:
+  - `fix: ...` releases a patch version (1.0.0 → 1.0.1)
+  - `feat: ...` releases a minor version (1.0.0 → 1.1.0)
+  - `feat!: ...` or `fix!: ...` (a breaking change) releases a major version (1.0.0 → 2.0.0)
+  - other types (`docs:`, `ci:`, `chore:`, `refactor:`, ...) do not release, so use `fix:` or `feat:` for changes to the theme itself
+- A release writes the version into the `.sty` files (commit `chore(release): X.Y.Z`), tags it `vX.Y.Z` and publishes a GitHub release with release notes and `beamer-fontys.zip`.

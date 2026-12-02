@@ -13,7 +13,7 @@ jobs:
 
       - name: Check that all theme files carry the same version
         run: |
-          files=(beamer*themeFontys.sty)
+          files=(./beamer*themeFontys.sty)
           stamped=$(grep -l '\\ProvidesPackage' "${files[@]}" | wc -l)
           versions=$(grep -ho '\[[0-9/]* v[0-9.]*' "${files[@]}" | sort -u)
           echo "Files with a version stamp: $stamped of ${#files[@]}"
@@ -33,8 +33,21 @@ jobs:
 
       - name: Fail on overfull or underfull boxes
         run: |
-          if grep -nE -A2 '^(Overfull|Underfull)' *.log; then
+          if grep -nE -A2 '^(Overfull|Underfull)' ./*.log; then
             echo "::error::LaTeX reported overfull or underfull boxes (see above)"
+            exit 1
+          fi
+
+      # Runs the same script semantic-release runs for a real release, with a
+      # test version, so a broken script is caught before it breaks a release.
+      - name: Test the release packaging
+        run: |
+          .github/scripts/prepare-release.sh 1.2.3-test
+          stamped=$(grep -l '^\\ProvidesPackage{.*}\[[0-9/]* v1\.2\.3-test ' ./beamer*themeFontys.sty | wc -l)
+          echo "Theme files with the test version: $stamped"
+          unzip -l beamer-fontys.zip
+          if [ "$stamped" -ne 5 ] || ! unzip -l beamer-fontys.zip | grep -q ' beamer-fontys/beamerthemeFontys.sty$'; then
+            echo "::error::prepare-release.sh did not stamp all theme files or build the zip"
             exit 1
           fi
 
