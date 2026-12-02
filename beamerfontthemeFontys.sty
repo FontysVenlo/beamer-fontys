@@ -2,17 +2,22 @@
 \mode<presentation>
 
 % Switch default font to Roboto
-\usepackage{sourcecodepro}
-\usepackage[T1]{fontenc}
+\RequirePackage{sourcecodepro}
+\RequirePackage[T1]{fontenc}
 
-\usepackage{roboto}
+\RequirePackage{roboto}
 \renewcommand{\familydefault}{\sfdefault}
 
 % Set font styles
 \setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize, series=\mdseries}
+\setbeamerfont{subtitle}{size=\Large}
 \setbeamerfont{date}{size=\footnotesize}
 \setbeamerfont{author}{size=\large}
-\setbeamerfont{blocktitle}{series=\bfseries}
+\setbeamerfont{block title}{series=\bfseries}
 \setbeamerfont{description item}{series=\bfseries}
 
 %\setbeamerfont{enumerate item}{family={\ttfamily}}
+
+% Switch back to all mode
+\mode<all>

@@ -12,27 +12,21 @@
     \ifthenelse{\equal{#1}{nl}}{\renewcommand{\themelang}{nl}}{}
 }%
 
+% Light mode is the default; the mode=dark option below overrides it
+\setbeamercolor{normal text}{fg=slidetextcolor}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=slidetextcolor,
+    filecolor=fontys,
+    urlcolor=fontyspink
+}
+
 \DeclareOptionBeamer{mode}{%
     \ifthenelse{\equal{#1}{dark}}{%
-        \setbeamercolor{normal text}{fg=darkslidetextcolor}
-        \setbeamercolor{background canvas}{bg=darkslidebgcolor}
-        \hypersetup{
-            colorlinks=true,
-            linkcolor=darkslidetextcolor,
-            filecolor=fontys,
-            urlcolor=fontyspink
-        }
-
-    }{%
-        \setbeamercolor{normal text}{fg=slidetextcolor}
-        \hypersetup{
-            colorlinks=true,
-            linkcolor=slidetextcolor,
-            filecolor=fontys,
-            urlcolor=fontyspink
-        }
-
-    }%
+        \setbeamercolor{normal text}{fg=darkslidetextcolor}%
+        \setbeamercolor{background canvas}{bg=darkslidebgcolor}%
+        \hypersetup{linkcolor=darkslidetextcolor}%
+    }{}%
 }
 
 \ProcessOptionsBeamer
@@ -129,19 +123,17 @@
 % Define what the title page (\titlepage) should look like
 \defbeamertemplate*{title page}{Fontys}[1][]
 {%
-    \begin{minipage}[t][2.5cm][t]{14\cm}%
+    \begin{minipage}[t][2.5cm][t]{\textwidth}%
         \ifbeamer@centered
         \else
             \vspace*{2\cm}
         \fi
         \begin{beamercolorbox}{title}%
-            \ifx\insertframesubtitle\@empty%
-                \usebeamerfont{title}{{\color{fontystitle}\bfseries\Huge\inserttitle\par}}%
-            \else
-                \usebeamerfont{title}{\Huge\inserttitle\par}%
+            \usebeamerfont{title}{{\color{fontystitle}\bfseries\Huge\inserttitle\par}}%
+            \ifx\insertsubtitle\@empty\else%
                 \vspace{0.25cm}%
                 \usebeamerfont{subtitle}\insertsubtitle\par%
-            \fi            
+            \fi%
         \end{beamercolorbox}%
         \vspace*{2cm}
         \begin{beamercolorbox}{author}
@@ -162,9 +154,12 @@
 \setbeamertemplate{frametitle}
 {
     \vspace*{1.2em}%
-    \begin{minipage}[t][0cm][t]{14\cm}%
+    \begin{minipage}[t][0cm][t]{\textwidth}%
         \begin{beamercolorbox}{frametitle}%
             \raggedright\insertframetitle\par%
+            \ifx\insertframesubtitle\@empty\else%
+                {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}%
+            \fi%
         \end{beamercolorbox}%
     \end{minipage}
     %\vspace*{-1\cm}
@@ -175,6 +170,9 @@
     \begin{minipage}[t][0cm][t]{10cm}%
         \begin{beamercolorbox}{frametitle}%
             \raggedright\insertframetitle\par%
+            \ifx\insertframesubtitle\@empty\else%
+                {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}%
+            \fi%
         \end{beamercolorbox}%
     \end{minipage}
 }%
@@ -187,15 +185,13 @@
     % Change the frametitle to the correct variant
     \setbeamertemplate{frametitle}[titlepage]%
     % Set the background template to the title background
-    %\usebackgroundtemplate{\drawtitlebackground}% this doesn't work
+    % (local to this environment, so later frames get the default again)
     \setbeamertemplate{background}{\drawtitlebackground}%
-    % Draw the frame
-    \begin{frame}[fragile,environment=titleframe]%
+    % Draw the frame, passing on any frame options such as [t] or [plain]
+    \begin{frame}[fragile,environment=titleframe,#1]%
 }%
 {%
     \end{frame}%
-    % Reset the background to default
-    \usebackgroundtemplate{\drawbackground}%
 }%
 
 \setbeamersize{text margin left=\lefttitlemargin,text margin right=\lefttitlemargin}

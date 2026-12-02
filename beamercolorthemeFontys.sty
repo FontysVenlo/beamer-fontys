@@ -23,7 +23,8 @@
 \definecolor{darkslidebgcolor}{RGB}{31,31,31}
 \definecolor{darkslidetextcolor}{RGB}{222,222,222}
 
-% Listing colors
+% Listing colors (listings always have a light background, also in dark mode)
+\definecolor{f-listing-text}{named}{slidetextcolor}
 \definecolor{f-listing-comment}{named}{f-grey}
 \definecolor{f-listing-string}{named}{f-secondary-dark-green}
 \definecolor{f-listing-background}{named}{white}
@@ -34,6 +35,8 @@
 \definecolor{f-listing-keyword-3}{named}{fontysblue}
 \definecolor{f-listing-identifier}{named}{black}
 
+% Structure colour is used by blocks, \structure{} and other beamer elements
+\setbeamercolor{structure}{fg=fontys}
 \setbeamercolor{frametitle}{fg=fontystitle}
 %\setbeamercolor{normal text}{fg=slidetextcolor}
 \setbeamercolor{itemize item}{fg=fontys}
@@ -52,3 +55,6 @@
 
 \setbeamercolor{section in toc}{fg=fontys}
 \setbeamercolor{subsection in toc}{fg=fontys}
+
+% Switch back to all mode
+\mode<all>
