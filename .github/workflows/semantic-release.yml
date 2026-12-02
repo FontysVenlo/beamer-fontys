@@ -1,0 +1,71 @@
+name: Semantic release
+
+on:
+  push:
+    branches: [main]
+
+# Never cancel a release mid-flight: a half-run that has tagged but not yet
+# created the GitHub release would need cleaning up by hand.
+concurrency:
+  group: semantic-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+# A release (see .releaserc.json):
+#   1. .github/scripts/prepare-release.sh writes the version into the .sty
+#      files and builds beamer-fontys.zip,
+#   2. the stamped .sty files are committed to main as
+#      "chore(release): X.Y.Z [skip ci]" and tagged vX.Y.Z,
+#   3. a GitHub release is published with beamer-fontys.zip attached.
+jobs:
+  release:
+    name: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the GitHub release and upload the zip
+      issues: write # comment "released in vX.Y.Z" on issues
+      pull-requests: write # and on the PRs that fed the release
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # semantic-release walks back to the previous tag to decide the bump,
+          # so a shallow clone makes it compute the wrong version.
+          fetch-depth: 0
+          # The newest main, not the commit that triggered this run: a run
+          # that waited in the concurrency queue would otherwise be behind the
+          # release commit of the run before it, and semantic-release refuses
+          # to release from a branch that is behind its remote.
+          ref: ${{ github.ref_name }}
+          # The release commit and tag are pushed over SSH with this deploy
+          # key: the "Main" ruleset lets deploy keys bypass it, GITHUB_TOKEN
+          # cannot. persist-credentials stays at its default (true), so the
+          # key is still configured when semantic-release pushes.
+          ssh-key: ${{ secrets.ACTIONS_DEPLOY_KEY }}
+
+      # Only provides npm for installing extra_plugins: the action itself runs
+      # semantic-release on the runner's bundled Node.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # Pinned to an exact version: this action publishes no floating major
+      # tags, so @v8 would not resolve. @semantic-release/git ships with the
+      # semantic-release core it bundles; the conventionalcommits preset
+      # (which understands `feat!:`) and @semantic-release/exec have to be
+      # installed. Preset version 9: version 10 needs a newer changelog
+      # writer than the bundled release-notes-generator uses.
+      - name: Semantic release
+        uses: cycjimmy/semantic-release-action@v8.1.4
+        with:
+          extra_plugins: |
+            conventional-changelog-conventionalcommits@9
+            @semantic-release/exec@7
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_AUTHOR_NAME: FontysVenlo[bot]
+          GIT_AUTHOR_EMAIL: team-informatica@fontys.nl
+          GIT_COMMITTER_NAME: FontysVenlo[bot]
+          GIT_COMMITTER_EMAIL: team-informatica@fontys.nl

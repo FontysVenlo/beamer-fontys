@@ -1,0 +1,12 @@
+{
+  "branches": ["main"],
+  "tagFormat": "v${version}",
+  "repositoryUrl": "git@github.com:FontysVenlo/beamer-fontys.git",
+  "plugins": [
+    ["@semantic-release/commit-analyzer", { "preset": "conventionalcommits" }],
+    ["@semantic-release/release-notes-generator", { "preset": "conventionalcommits" }],
+    ["@semantic-release/exec", { "prepareCmd": ".github/scripts/prepare-release.sh ${nextRelease.version}" }],
+    ["@semantic-release/git", { "assets": ["beamer*themeFontys.sty"] }],
+    ["@semantic-release/github", { "assets": [{ "path": "beamer-fontys.zip" }] }]
+  ]
+}

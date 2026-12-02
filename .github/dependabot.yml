@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # The workflows are the only dependencies of this repository.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # PR titles must follow Conventional Commits (checked by pr-title.yml);
+    # "ci" does not cut a release.
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
