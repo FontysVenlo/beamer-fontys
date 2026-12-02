@@ -1,9 +1,11 @@
 name: Build
 
+# Only on pull requests, like the test workflows of the other repositories:
+# the "Main" ruleset requires this check on a PR that is up to date with
+# main, so a squash merge puts exactly the tested files on main.
 on:
-  push:
-    branches: [main]
   pull_request:
+    branches: [ "main" ]
 
 jobs:
   build:

@@ -58,6 +58,7 @@ jobs:
       # installed. Preset version 9: version 10 needs a newer changelog
       # writer than the bundled release-notes-generator uses.
       - name: Semantic release
+        id: semantic
         uses: cycjimmy/semantic-release-action@v8.1.4
         with:
           extra_plugins: |
@@ -69,3 +70,23 @@ jobs:
           GIT_AUTHOR_EMAIL: team-informatica@fontys.nl
           GIT_COMMITTER_NAME: FontysVenlo[bot]
           GIT_COMMITTER_EMAIL: team-informatica@fontys.nl
+
+      # semantic-release builds its notes from git commits, which carry no
+      # GitHub usernames. GitHub's own generated notes do: every merged PR
+      # "by @author", and a "New Contributors" section, so students whose PR
+      # is merged get credited. Appended below the semantic-release notes.
+      - name: Credit the PR authors in the release notes
+        if: steps.semantic.outputs.new_release_published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.semantic.outputs.new_release_git_tag }}
+          PREVIOUS_TAG: ${{ steps.semantic.outputs.last_release_git_tag }}
+        run: |
+          args=(-f "tag_name=$TAG")
+          if [ -n "$PREVIOUS_TAG" ]; then
+            args+=(-f "previous_tag_name=$PREVIOUS_TAG")
+          fi
+          credits=$(gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" "${args[@]}" --jq .body)
+          notes=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)
+          printf '%s\n\n%s\n' "$notes" "$credits" > "$RUNNER_TEMP/notes.md"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/notes.md"
