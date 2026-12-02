@@ -80,23 +80,13 @@ We can also specify if we want to use dark mode. By default the light mode (`mod
 
 | Option | Values | Default | Effect |
 | --- | --- | --- | --- |
-| `lang` | `en`, `nl`, `de` | `en` | Logo (Dutch for `nl`, international otherwise) and which language-specific text is shown, see below |
+| `lang` | `en`, `nl` | `en` | Dutch (`nl`) or international (`en`) logo |
 | `mode` | `light`, `dark` | `light` | Light or dark slides |
 | `sectionframes` | `true`, `false` | `false` | Start every `\section` with a section title slide in the title frame style (not counted in the frame numbers; `\section*` gets none) |
 
 For example `\usetheme[lang=nl, mode=dark, sectionframes]{Fontys}`.
 
 The language option is used to include the correct images for either the Dutch (NL) template or the international (EN) template, for more information see [huisstijl](https://fontys.nl/Fontys-Huisstijl-Positionering-en-profilering-1.htm).
-
-### Language-specific text
-
-The commands `\EN{...}`, `\NL{...}` and `\DE{...}` print their text only when it matches the `lang` option, so one source file can hold several languages:
-
-```latex
-\EN{Welcome}\NL{Welkom}\DE{Willkommen}
-```
-
-With `lang=nl` only "Welkom" is shown; with `lang=en` (or no `lang`) only "Welcome".
 
 The theme has support for two slide types, the normal slide and the title page slide.
 
