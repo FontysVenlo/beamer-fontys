@@ -12,6 +12,7 @@
 
 % Title page settings
 \title{Example presentation for testing the Fontys theme}
+\subtitle{Showing the available slide elements}
 \institute{FHTenL}
 \author{M. Bonajo}
 
@@ -86,6 +87,17 @@
 
 \end{frame}
 
+\section{Example of blocks}
+\begin{frame}
+    \frametitle{Frame showing blocks}
+    \framesubtitle{A frame can also have a subtitle}
+
+    \begin{block}{Block title}
+        Block content in the Fontys colours.
+    \end{block}
+
+\end{frame}
+
 \section{Example of URL}
 % Example frame for URL
 \begin{frame}
@@ -136,7 +148,7 @@
 \end{frame}
 
 \section{Example of source code}
-\begin{frame}[containsverbatim]
+\begin{frame}[fragile]
     \frametitle{Frame showing code in lstlisting}
 
 \begin{lstlisting}[language=Java]

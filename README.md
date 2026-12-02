@@ -48,7 +48,7 @@ Now we can specify that we want to use the Fontys theme
 \usetheme[lang=en]{Fontys}
 ```
 
-We can also specify if we want to use dark mode. By default it is not enabled, if you would like to enable it, modify theme declaration
+We can also specify if we want to use dark mode. By default the light mode (`mode=light`) is used, if you would like to enable dark mode, modify theme declaration
 
 ```latex
 \usetheme[lang=en, mode=dark]{Fontys}
@@ -58,19 +58,23 @@ The language option is used to include the correct images for either the Dutch (
 
 The theme has support for two slide types, the normal slide and the title page slide.
 
-Normal slide:
+Normal slide (the subtitle is optional):
 ```latex
 \begin{frame}
-    \frametitle{Title}}
+    \frametitle{Title}
+    \framesubtitle{Subtitle}
 \end{frame}
 ```
 
-Title page slide:
+Title page slide (`\subtitle{...}` in the preamble is shown below the title):
 ```latex
 \begin{titleframe}
     \titlepage
 \end{titleframe}
 ```
+
+A `titleframe` accepts the same options as a normal frame, for example `\begin{titleframe}[t]`.
+A `titleframe` is always `fragile` (so it can contain code listings), which means `\end{titleframe}` must be on a line of its own.
 
 ## Colours
 
