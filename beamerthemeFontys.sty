@@ -1,22 +1,23 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeFontys}[2026/12/02 v1.1 Fontys beamer theme]
 \RequirePackage{ifthen}
 \RequirePackage{xcolor}
 
 % Beamer options
 
-\newcommand{\EN}[1]{#1}
-\newcommand{\DE}[1]{}
-\newcommand{\NL}[1]{}
+% Defaults (plain \def, so they can be compared with \ifx)
+\def\Fontys@sectionframes{false}
 
 \newcommand{\keyword}[1]{\textcolor{f-listing-keyword}{#1}}
 \newcommand*\lstinputpath[1]{\lstset{inputpath=#1}}
 
-\DeclareOptionBeamer{lang}[en]%
-{%
-    \PassOptionsToPackage{lang=#1}{beamerouterthemeFontys}%    
+\DeclareOptionBeamer{lang}[en]{%
+    \PassOptionsToPackage{lang=#1}{beamerouterthemeFontys}%
 }%
 \DeclareOptionBeamer{mode}[default]{%
     \PassOptionsToPackage{mode=#1}{beamerouterthemeFontys}
 }%
+\DeclareOptionBeamer{sectionframes}[true]{\def\Fontys@sectionframes{#1}}
 
 \ProcessOptionsBeamer
 
@@ -28,5 +29,22 @@
 \useoutertheme{Fontys}
 \usecolortheme{Fontys}
 \usefonttheme{Fontys}
+
+% Optional section title slide in the titleframe style (sectionframes option).
+% \secname is used instead of \insertsectionhead, because the latter is a
+% hyperlink and would be typeset in the link colour.
+\def\Fontys@true{true}
+\ifx\Fontys@sectionframes\Fontys@true
+    \AtBeginSection[]{%
+        {%
+            \setbeamertemplate{frametitle}[titlepage]%
+            \setbeamertemplate{background}{\drawtitlebackground}%
+            \begin{frame}[noframenumbering]%
+                \frametitle{\secname}%
+            \end{frame}%
+        }%
+    }
+\fi
+
 % Switch back to all mode
 \mode<all>

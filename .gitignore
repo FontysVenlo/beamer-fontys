@@ -1,3 +1,6 @@
+## Output of the CI test deck (the example PDFs are committed on purpose)
+test_options.pdf
+
 ## Core latex/pdflatex auxiliary files:
 *.aux
 *.lof

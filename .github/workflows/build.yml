@@ -1,0 +1,46 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that all theme files carry the same version
+        run: |
+          files=(beamer*themeFontys.sty)
+          stamped=$(grep -l '\\ProvidesPackage' "${files[@]}" | wc -l)
+          versions=$(grep -ho '\[[0-9/]* v[0-9.]*' "${files[@]}" | sort -u)
+          echo "Files with a version stamp: $stamped of ${#files[@]}"
+          echo "Versions found:"; echo "$versions"
+          if [ "$stamped" -ne "${#files[@]}" ] || [ "$(echo "$versions" | wc -l)" -ne 1 ]; then
+            echo "::error::Every beamer*themeFontys.sty needs the same \ProvidesPackage date and version"
+            exit 1
+          fi
+
+      - name: Build the example and test decks
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: |
+            example.tex
+            example_dark.tex
+            test_options.tex
+
+      - name: Fail on overfull or underfull boxes
+        run: |
+          if grep -nE -A2 '^(Overfull|Underfull)' *.log; then
+            echo "::error::LaTeX reported overfull or underfull boxes (see above)"
+            exit 1
+          fi
+
+      - name: Upload the PDFs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs
+          path: '*.pdf'

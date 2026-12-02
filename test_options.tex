@@ -1,0 +1,52 @@
+% Test deck for the CI build: exercises theme options and features that
+% the example presentations do not show. Not meant as an example.
+\documentclass[aspectratio=43]{beamer}
+
+\usepackage{listings}
+
+\usetheme[lang=nl, sectionframes]{Fontys}
+
+\title{Test deck for the Fontys theme}
+\subtitle{Options, subtitles and listings}
+\institute{FHTenL}
+\author{Fontys Venlo}
+
+\begin{document}
+
+\begin{titleframe}
+    \titlepage
+\end{titleframe}
+
+\section{Colours and subtitles}
+\begin{frame}
+    \frametitle{A deliberately long frame title that has to wrap onto a second line}
+    \framesubtitle{With a frame subtitle below it}
+
+    \begin{itemize}
+        \item An \alert{alerted} word
+        \item A \href{https://www.fontys.nl}{link}
+    \end{itemize}
+
+    \begin{alertblock}{Alert block}
+        Alert block content
+    \end{alertblock}
+\end{frame}
+
+\section*{Unnumbered section}
+\begin{titleframe}[t]
+    \frametitle{Top-aligned titleframe}
+    \framesubtitle{Options are passed on to the frame}
+    Body text directly below the title.
+\end{titleframe}
+
+\section{Listings}
+\begin{frame}[fragile]
+    \frametitle{Listing with special characters}
+
+\begin{lstlisting}
+String s = "è È € „quoted“ ”end”";
+Number n = null;
+\end{lstlisting}
+\end{frame}
+
+\end{document}
